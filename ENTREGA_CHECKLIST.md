@@ -1,0 +1,32 @@
+# Checklist de entrega CulturaRaíz
+
+- [ ] Mobile ejecuta en Android Emulator.
+- [ ] TV ejecuta en Android TV Emulator.
+- [ ] Server Ktor inicia en PC.
+- [ ] Mobile muestra TV conectada.
+- [ ] Mobile consulta contenidos.
+- [ ] Búsqueda funciona.
+- [ ] Filtro por categoría funciona.
+- [ ] Crear contenido funciona.
+- [ ] Imagen puede seleccionarse.
+- [ ] Video puede seleccionarse.
+- [ ] Mostrar en TV funciona.
+- [ ] TV muestra título.
+- [ ] TV muestra descripción.
+- [ ] TV muestra imagen.
+- [ ] TV reproduce video.
+- [ ] Play desde Mobile funciona.
+- [ ] Pause desde Mobile funciona.
+- [ ] Stop desde Mobile funciona.
+- [ ] Mobile muestra estado devuelto por TV.
+- [ ] Capturas Mobile realizadas.
+- [ ] Capturas TV realizadas.
+- [ ] Diagrama de contexto agregado.
+- [ ] Configuraciones adicionales documentadas.
+- [ ] Icono personalizado visible.
+- [ ] URL GitHub documentada.
+- [ ] Commit inicial presente.
+- [ ] Commit por día presente.
+- [ ] Commit final presente.
+- [ ] Video de demostración exportado a MKV.
+- [ ] Carpetas `build` eliminadas antes de comprimir.
