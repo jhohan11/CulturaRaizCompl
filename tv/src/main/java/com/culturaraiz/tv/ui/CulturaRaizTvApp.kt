@@ -1,6 +1,7 @@
 package com.culturaraiz.tv.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +10,20 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -37,6 +45,8 @@ private val TvBackground = Color(0xFF241A14)
 private val TvGreen = Color(0xFF2F5D3A)
 private val TvCream = Color(0xFFFFF4DE)
 private val TvGold = Color(0xFFF0C27A)
+private val TvMutedText = Color(0xFFE6D8C9)
+private val TvSuccess = Color(0xFF91D19C)
 
 @Composable
 fun CulturaRaizTvApp(
@@ -135,8 +145,8 @@ private fun ContentScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(42.dp),
-        verticalArrangement = Arrangement.spacedBy(22.dp)
+            .padding(horizontal = 48.dp, vertical = 34.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -149,22 +159,25 @@ private fun ContentScreen(
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
-            Text(
-                "● Conectado",
-                color = Color(0xFF91D19C),
-                fontSize = 18.sp
-            )
+            Box(
+                modifier = Modifier
+                    .background(TvGreen.copy(alpha = 0.45f), RoundedCornerShape(50))
+                    .padding(horizontal = 14.dp, vertical = 7.dp)
+            ) {
+                Text("● Conectado", color = TvSuccess, fontSize = 15.sp)
+            }
         }
 
         Row(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(36.dp)
+            horizontalArrangement = Arrangement.spacedBy(40.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .weight(1.2f)
+                    .weight(1.55f)
                     .fillMaxSize()
                     .background(Color.Black, RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(18.dp))
             ) {
                 if (showPlayer) {
                     AndroidView(
@@ -188,7 +201,7 @@ private fun ContentScreen(
 
             Column(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(0.9f)
                     .fillMaxSize(),
                 verticalArrangement = Arrangement.Center
             ) {
@@ -208,35 +221,83 @@ private fun ContentScreen(
                 Spacer(Modifier.height(20.dp))
                 Text(
                     content.description,
-                    color = Color(0xFFE6D8C9),
-                    fontSize = 21.sp,
-                    lineHeight = 30.sp
+                    color = TvMutedText,
+                    fontSize = 22.sp,
+                    lineHeight = 31.sp
                 )
 
                 if (content.videoUrl != null) {
-                    Spacer(Modifier.height(28.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Button(onClick = { viewModel.handleCommand(PlaybackCommand.PLAY) }) {
-                            Text("▶ Reproducir")
-                        }
-                        Button(onClick = { viewModel.handleCommand(PlaybackCommand.PAUSE) }) {
-                            Text("⏸ Pausa")
-                        }
-                        Button(onClick = { viewModel.handleCommand(PlaybackCommand.STOP) }) {
-                            Text("■ Detener")
-                        }
+                    Spacer(Modifier.height(30.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        TvPlaybackButton(
+                            label = "▶ Play",
+                            onClick = { viewModel.handleCommand(PlaybackCommand.PLAY) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        TvPlaybackButton(
+                            label = "⏸ Pause",
+                            onClick = { viewModel.handleCommand(PlaybackCommand.PAUSE) },
+                            modifier = Modifier.weight(1f)
+                        )
+                        TvPlaybackButton(
+                            label = "■ Stop",
+                            onClick = { viewModel.handleCommand(PlaybackCommand.STOP) },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
 
-                Spacer(Modifier.height(22.dp))
-                Text(
-                    "Estado: ${playbackStateLabel(playbackState)}",
-                    color = Color(0xFF91D19C),
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+                Spacer(Modifier.height(26.dp))
+                PlaybackStatus(playbackState)
             }
         }
+    }
+}
+
+@Composable
+private fun TvPlaybackButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var isFocused by remember { mutableStateOf(false) }
+
+    Button(
+        onClick = onClick,
+        modifier = modifier
+            .scale(if (isFocused) 1.07f else 1f)
+            .border(
+                width = if (isFocused) 3.dp else 1.dp,
+                color = if (isFocused) TvGold else Color.Transparent,
+                shape = RoundedCornerShape(14.dp)
+            )
+            .onFocusChanged { isFocused = it.isFocused }
+            .heightIn(min = 58.dp)
+            .widthIn(min = 118.dp)
+    ) {
+        Text(label, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+private fun PlaybackStatus(playbackState: PlaybackState) {
+    Row(
+        modifier = Modifier
+            .background(TvGreen.copy(alpha = 0.55f), RoundedCornerShape(12.dp))
+            .padding(horizontal = 16.dp, vertical = 11.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text("Estado", color = TvMutedText, fontSize = 17.sp)
+        Text(
+            playbackStateLabel(playbackState),
+            color = TvSuccess,
+            fontSize = 19.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 

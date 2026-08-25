@@ -1,6 +1,7 @@
 package com.culturaraiz.mobile.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,8 +31,9 @@ fun ConnectionCard(
         modifier = modifier
             .fillMaxWidth()
             .background(background, RoundedCornerShape(16.dp))
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+            .border(1.dp, indicator.copy(alpha = 0.22f), RoundedCornerShape(16.dp))
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -40,7 +42,7 @@ fun ConnectionCard(
             style = MaterialTheme.typography.titleMedium
         )
 
-        Column {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = if (tvConnected) "Smart TV conectada" else "Smart TV desconectada",
                 fontWeight = FontWeight.SemiBold

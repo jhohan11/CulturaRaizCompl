@@ -166,7 +166,7 @@ class CulturaRaizViewModel(application: Application) : AndroidViewModel(applicat
                 title = "Artesanía regional",
                 description = "La elaboración artesanal forma parte del patrimonio cultural transmitido por generaciones. Cada pieza refleja técnicas, identidad y memoria de la comunidad.",
                 category = ContentCategory.HANDICRAFT,
-                imageUrl = "$base/media/sample_artesania.jpg",
+                imageUrl = "$base/media/demo_artesania.png",
                 videoUrl = "$base/media/sample_cultura.mp4"
             ),
             CulturalContent(
@@ -174,7 +174,7 @@ class CulturaRaizViewModel(application: Application) : AndroidViewModel(applicat
                 title = "Fiesta tradicional",
                 description = "Las festividades comunitarias reúnen música, gastronomía, vestimenta y prácticas que fortalecen la identidad cultural.",
                 category = ContentCategory.FESTIVITY,
-                imageUrl = "$base/media/sample_artesania.jpg",
+                imageUrl = "$base/media/demo_festividad.png",
                 videoUrl = "$base/media/sample_cultura.mp4"
             ),
             CulturalContent(
@@ -182,7 +182,7 @@ class CulturaRaizViewModel(application: Application) : AndroidViewModel(applicat
                 title = "Gastronomía tradicional",
                 description = "Recetas, ingredientes y técnicas culinarias que se conservan como parte del patrimonio cultural de la región.",
                 category = ContentCategory.GASTRONOMY,
-                imageUrl = "$base/media/sample_artesania.jpg",
+                imageUrl = "$base/media/demo_gastronomia.png",
                 videoUrl = "$base/media/sample_cultura.mp4"
             )
         )

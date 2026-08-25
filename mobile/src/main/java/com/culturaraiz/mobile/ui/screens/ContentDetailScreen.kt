@@ -13,6 +13,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -51,7 +53,7 @@ fun ContentDetailScreen(
             .padding(contentPadding)
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         TextButton(onClick = onBack) {
             Text("← Volver")
@@ -66,35 +68,39 @@ fun ContentDetailScreen(
             contentScale = ContentScale.Crop
         )
 
-        Text(
-            content.title,
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-
-        Text(
-            content.category.displayName,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.SemiBold
-        )
-
-        Text(
-            content.description,
-            style = MaterialTheme.typography.bodyLarge
-        )
-
-        if (content.videoUrl != null) {
-            Text("Video disponible", fontWeight = FontWeight.Medium)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                content.title,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                content.category.displayName,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(content.description, style = MaterialTheme.typography.bodyLarge)
+            if (content.videoUrl != null) {
+                Text("Video disponible", fontWeight = FontWeight.Medium)
+            }
         }
 
-        ConnectionCard(tvConnected = tvConnected)
-
-        Button(
-            onClick = { showConfirmation = true },
-            enabled = tvConnected,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Mostrar en TV")
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                "Conexión Smart TV",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            ConnectionCard(tvConnected = tvConnected)
+            Button(
+                onClick = { showConfirmation = true },
+                enabled = tvConnected,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+            ) {
+                Text("Mostrar en TV", fontWeight = FontWeight.SemiBold)
+            }
         }
 
         if (isActiveContent) {
@@ -138,50 +144,61 @@ private fun PlaybackPanel(
     videoAvailable: Boolean,
     onCommand: (PlaybackCommand) -> Unit
 ) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)
+        )
     ) {
-        Text(
-            "Control de reproducción",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
-        )
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text(
+                "Control de reproducción",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
 
-        if (videoAvailable) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                Button(
-                    onClick = { onCommand(PlaybackCommand.PLAY) },
-                    modifier = Modifier.weight(1f)
+            if (videoAvailable) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("▶ Play")
-                }
+                    Button(
+                        onClick = { onCommand(PlaybackCommand.PLAY) },
+                        modifier = Modifier.weight(1f)
+                    ) { Text("▶ Play") }
 
-                OutlinedButton(
-                    onClick = { onCommand(PlaybackCommand.PAUSE) },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("⏸ Pause")
-                }
+                    OutlinedButton(
+                        onClick = { onCommand(PlaybackCommand.PAUSE) },
+                        modifier = Modifier.weight(1f)
+                    ) { Text("⏸ Pause") }
 
-                OutlinedButton(
-                    onClick = { onCommand(PlaybackCommand.STOP) },
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("■ Stop")
+                    OutlinedButton(
+                        onClick = { onCommand(PlaybackCommand.STOP) },
+                        modifier = Modifier.weight(1f)
+                    ) { Text("■ Stop") }
                 }
+            } else {
+                Text("Este contenido no tiene video.")
             }
-        } else {
-            Text("Este contenido no tiene video.")
-        }
 
-        Text(
-            text = "Estado TV: ${playbackState.displayName()}",
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.SemiBold
-        )
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+                )
+            ) {
+                Text(
+                    text = "Estado TV · ${playbackState.displayName()}",
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
     }
 }
 
